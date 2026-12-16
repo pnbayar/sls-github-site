@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sustainability Literacy Scale</title>
+<meta name="description" content="Sustainability Literacy Scale (SA-SLS): a 41-statement online survey with a scored report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, academic self-report survey about sustainability
+   IDEA   a field survey sheet laid on a forest floor: white sheet, deep green surround
+   PICTURE the statement with five large answer buttons in a row
+   COLOUR deep forest #0f3d2e ground, white sheet, leaf green #1f8a55 for choices, ink #16241d
+   TYPE   Outfit for title, questions and buttons; Source Sans 3 for reading text
+   LAYOUT wide centred sheet; description on top, rule, question below; buttons stack on phones */
+:root{color-scheme:light dark;--bg:light-dark(#0f3d2e,#08140f);--card:light-dark(#fff,#0f1f18);--ink:light-dark(#16241d,#e4efe8);--mute:light-dark(#6a7c72,#94a89c);--qtext:light-dark(#2c3b33,#d3e0d8);--line:light-dark(#dfe9e3,#22352b);--teal:light-dark(#1f8a55,#62d19a);--tealbg:light-dark(#eaf5ee,#163024);--on:light-dark(#fff,#08140f);--warn:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+header,.bar{display:none}
+main{max-width:1500px;margin:0 auto;padding:clamp(16px,5vw,60px) clamp(12px,10vw,200px) 64px}
+.card{background:var(--card);border-radius:6px;border-top:8px solid var(--teal);box-shadow:0 18px 40px rgba(0,0,0,.25);padding:clamp(24px,5vw,56px) clamp(20px,6vw,104px)}
+h1{font:700 clamp(30px,3.4vw,42px)/1.1 Outfit,sans-serif;letter-spacing:-.01em;color:var(--teal);margin:0 0 4px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:32px 0 12px}
+p{margin:0 0 14px}
+.sub{font:500 17px Outfit,sans-serif;color:var(--mute);margin-bottom:24px}
+.lead{font-size:clamp(17px,1.5vw,21px);line-height:1.75}
+.rule{border:0;border-top:2px dashed var(--line);margin:28px 0}
+.sec{font:500 15px Outfit,sans-serif;color:var(--teal);margin:0 0 36px}
+.qn{font:600 15px Outfit,sans-serif;color:var(--mute);margin:0 0 6px}
+.q{font:500 clamp(20px,1.8vw,25px)/1.4 Outfit,sans-serif;color:var(--qtext);margin:0 0 28px;display:flex;gap:12px}.q span{color:var(--teal);font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.opt{display:flex;align-items:center;justify-content:center;width:100%;min-height:78px;padding:10px 12px;border:2px solid var(--line);border-radius:999px;background:var(--tealbg);color:var(--ink);font:600 clamp(15px,1.3vw,19px)/1.2 Outfit,sans-serif;text-align:center;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.opt:hover{border-color:var(--teal)}
+.opt kbd{display:none}
+.opt.sel{background:var(--teal);color:var(--on)}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--teal) 45%,transparent);outline-offset:2px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input:focus{border-color:var(--teal);outline:none}
+.err{color:var(--warn);font-size:14px;min-height:20px;margin-top:6px}
+.nav{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+.btn{min-height:48px;padding:10px 26px;border-radius:999px;border:2px solid var(--teal);background:var(--teal);color:var(--on);font:600 16px Outfit,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--teal)}
+.btn:disabled{opacity:.4;cursor:default}
+.nav .btn:last-child{margin-left:auto}
+.small{font-size:14px;color:var(--mute)}
+.info{background:var(--tealbg);border-radius:10px;padding:14px 16px;font-size:15px;margin:18px 0}
+/* report */
+.rep h1{font-size:clamp(24px,4vw,32px)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:4px 24px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:12px 0;margin:12px 0 24px;font-size:15px}
+.meta div{display:flex;gap:10px}.meta dt{color:var(--mute);min-width:7.5em}.meta dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.total{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:end}
+.big{font-size:clamp(48px,9vw,72px);font-weight:800;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--teal)}
+.big small{font-size:20px;color:var(--mute);font-weight:500;letter-spacing:0}
+.cat{font-size:20px;font-weight:700;line-height:1.25}
+.band{position:relative;display:flex;height:34px;margin:28px 0 8px;border-radius:6px;overflow:hidden}
+.band div{display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--ink);border-right:2px solid var(--card)}
+.band div.on{background:var(--teal)!important;color:var(--on)}
+.mark{position:relative;height:16px}.mark i{position:absolute;top:0;transform:translateX(-50%);border:8px solid transparent;border-top:0;border-bottom:10px solid var(--ink)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.grp td{background:var(--tealbg);font-weight:700;color:var(--ink)}
+.rows{display:grid;gap:12px;margin-top:8px}
+.row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:15px}
+.track{height:22px;background:var(--tealbg);border-radius:4px}.track i{display:block;height:100%;border-radius:4px;background:var(--teal)}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.resp td.c{text-align:center;width:3.2em;font-weight:600;color:var(--mute)}
+.resp td.c.hit{background:var(--teal);color:var(--on)}
+.cats tr.on td{background:var(--tealbg);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.sv{border-radius:10px;padding:12px 16px;margin:0 0 20px;font-size:15px;background:var(--tealbg)}.sv.bad{background:color-mix(in srgb,var(--warn) 14%,var(--card))}.sv button{margin-left:10px;min-height:36px;padding:4px 14px;font-size:14px}
+.dom{border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+.dom h3{margin:0 0 12px;font-size:18px}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+.calc{background:var(--tealbg);border-radius:10px;padding:14px 16px;display:grid;gap:10px;font-size:15px;font-variant-numeric:tabular-nums}
+.eq{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.frac{display:inline-grid;text-align:center}.frac span:first-child{border-bottom:1.5px solid var(--ink);padding-bottom:2px}.frac span:last-child{padding-top:2px}
+.eq:first-child{font-size:13px}
+.eq.res{font-size:17px}.eq.res b{font-size:24px;color:var(--teal)}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.toast{min-height:22px;font-size:14px;color:var(--teal);margin-top:8px}
+@media(max-width:760px){.opts{grid-template-columns:minmax(0,1fr);gap:10px}.opt{min-height:56px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.8em;font-size:13px}.total{grid-template-columns:1fr}.band div{font-size:10px}.nav .btn{flex:1}}
+@media print{header,.bar,.acts,.toast,.sv{display:none}.dom{break-inside:avoid}body{background:#fff;color:#000}main{max-width:none;padding:0}.card{border:0;padding:0}tr{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><b>SA-SLS · Sustainability Literacy Scale</b><span id="prog"></span></header>
+<div class="bar"><i id="pbar"></i></div>
+<main><div class="card" id="app"><h1>Sustainability Literacy Scale</h1><p>Loading…</p></div></main>
+<script>
+{
+const SECS=[
+ {k:'CL',n:'Cognitive Literacy',items:['I am well aware of the SDGs.','I know the three pillars of sustainability.','I am well informed about global environmental agreements.','I understand how climate change affects economic systems.','I am aware of circular economy principles.','I know the effects of biodiversity decline.','I am aware of sustainability strategies at my university.','I am aware of how economic growth influences sustainability.','Governance structures have no impact on sustainability outcomes.|R','Resource depletion does not affect future generations.|R','Sustainability is purely a scientific concern.|R']},
+ {k:'EV',n:'Ethical & Value Orientation',items:['I prioritize fairness in sustainability decisions.','Future generations have a right to environmental protection.','I feel accountable for contributing to sustainable practices.','I consider social justice fundamental.','Ethical principles should guide policy.','I am concerned about environmental injustice.','Sustainability depends on collective responsibility.','Equity is a core element.','I value transparency in governance.','Social justice has no relevance.|R','Sustainability is exaggerated.|R','Fairness does not matter in sustainability decisions.|R']},
+ {k:'TC',n:'Transformative Competencies',items:['I examine issues from diverse perspectives.','I identify long-term risks.','I weigh advantages/disadvantages of choices.','I develop strategic solutions.','I integrate environmental, social, and economic dimensions.','I think systematically about challenges.','I suggest sustainability improvements confidently.','I interpret sustainability data effectively.','Long-term planning is impractical.|R','Evaluating policies is beyond my capability.|R']},
+ {k:'SE',n:'Sustainability Engagement & Action',items:['I conserve energy consistently.','I minimize waste daily.','I stay informed about sustainability news.','I motivate others to adopt sustainable behaviors.','I volunteer in sustainability initiatives.','I opt for eco-friendly products.','Civic participation is unnecessary.|R','Engagement does not produce meaningful change.|R']}
+];
+const LK=[['SA','Strongly agree',5],['A','Agree',4],['N','Neutral',3],['D','Disagree',2],['SD','Strongly disagree',1]];
+const CATS=[[0,24,'Low Sustainable Literacy'],[25,49,'Average Sustainable Literacy'],[50,74,'High Sustainable Literacy'],[75,100,'Very High Sustainable Literacy']];
+let qno=0;
+const ITEMS=SECS.flatMap(s=>s.items.map((t,i)=>{const [q,r]=t.split('|');return {id:s.k+(i+1),q,r:r==='R',s,no:++qno}}));
+const QS=ITEMS.map(it=>({...it,lk:1}));
+const N=QS.length;
+const KEY='sls-draft-v1';
+const TOP=`<h1>SA-SLS</h1><div class="sub">Sustainability Literacy Scale · Assessment 1 of 1</div>
+<p class="lead">SA-SLS offers a psychometrically sound advance in operationalizing sustainability literacy as a multidimensional construct, providing higher education institutions with a tool to assess and benchmark sustainability literacy for curriculum design and SDG-aligned policy, with future work needed to validate it across multiple institutions and cultural contexts to establish broader generalizability.</p>
+<p class="lead">Please read each statement and choose the response that best describes you. There are no right or wrong answers; your first response is often the most appropriate.</p><hr class="rule">`;
+const app=document.getElementById('app'),prog=document.getElementById('prog'),pbar=document.getElementById('pbar');
+let S;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const flow=()=>QS;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const fresh=()=>({v:'intro',i:0,a:{},p:{name:'',district:'',mobile:''},t0:0,t1:0,rid:newId(),saved:false});
+const fmtDate=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const fmtDur=ms=>{const s=Math.round(ms/1000),m=Math.floor(s/60);return m?m+'m '+(s%60)+'s':s+'s'};
+const pt=(it,code)=>{const v=LK.find(l=>l[0]===code)?.[2];return v?(it.r?6-v:v):0};
+const tf=mean=>Math.round((mean-1)/4*100);
+const catOf=x=>CATS.find(c=>x>=c[0]&&x<=c[1])||CATS[0];
+function render(){
+ save();
+ if(S.v==='intro')return intro();
+ if(S.v==='report')return report();
+ const q=QS[S.i];
+ const done=QS.filter(x=>S.a[x.id]!==undefined).length;
+ pbar.style.width=(done/N*100)+'%';
+ prog.textContent=`Statement ${S.i+1} of ${N}`;
+ const body=`<div class="opts" role="radiogroup">${LK.map((l,k)=>`<button type="button" class="opt${S.a[q.id]===l[0]?' sel':''}" data-v="${l[0]}" role="radio" aria-checked="${S.a[q.id]===l[0]}"><kbd>${k+1}</kbd>${l[1]}</button>`).join('')}</div>`;
+ const last=S.i===N-1;
+ app.innerHTML=TOP+`<div class="qn">Question ${S.i+1} of ${N}</div><div class="sec">Section ${SECS.indexOf(q.s)+1} of ${SECS.length}: ${esc(q.s.n)}</div><p class="q"><span>${q.no}.</span>${esc(q.q)}</p>${body}
+ <div class="nav"><button class="btn ghost" id="back" type="button">Back</button><button class="btn" id="next" type="button" ${S.a[q.id]===undefined?'disabled':''}>${last?'Finish and see report':'Next'}</button></div>
+ ${S.i===0?'<p class="small" style="margin-top:18px">Rate how far you agree with each statement. You can also press keys 1–5 on a keyboard.</p>':''}`;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(q,b.dataset.v));
+ document.getElementById('back').onclick=()=>{if(S.i>0){S.i--}else{S.v='intro'}render()};
+ document.getElementById('next').onclick=next;
+}
+let tmr;
+function pick(q,v){
+ S.a[q.id]=v;
+ app.querySelectorAll('.opt').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('sel',on);b.setAttribute('aria-checked',on)});
+ document.getElementById('next').disabled=false;save();
+ clearTimeout(tmr);tmr=setTimeout(next,260);
+}
+function next(){
+ clearTimeout(tmr);
+ if(S.a[QS[S.i].id]===undefined)return;
+ if(S.i>=N-1){
+  const miss=QS.findIndex(x=>S.a[x.id]===undefined);
+  if(miss>=0){S.i=miss;return render()}
+  S.t1=Date.now();S.v='report';S.saved=false;render();return submit();
+ }
+ S.i++;render();window.scrollTo(0,0);
+}
+function intro(){
+ pbar.style.width='0';prog.textContent=N+' statements · about 8 minutes';
+ const resume=Object.keys(S.a).length>0;
+ app.innerHTML=TOP+`<p>This questionnaire has ${N} statements in four sections: ${SECS.map(s=>esc(s.n)).join(', ').replace(/, ([^,]*)$/,' and $1')}. Rate each statement from <b>Strongly agree</b> to <b>Strongly disagree</b>.</p>
+ <p>A scored report is shown at the end.</p>
+ <form id="f" novalidate>
+  <label for="name">Name</label><input id="name" autocomplete="name" value="${esc(S.p.name)}" required>
+  <label for="district">District</label><input id="district" value="${esc(S.p.district)}">
+  <label for="mobile">Mobile no.</label><input id="mobile" type="tel" inputmode="tel" autocomplete="tel" value="${esc(S.p.mobile)}" placeholder="10-digit number">
+  <div class="err" id="err"></div>
+  <div class="nav">${resume?'<button class="btn ghost" type="button" id="reset">Start over</button>':''}<button class="btn" type="submit">${resume?'Continue where you left off':'Begin'}</button></div>
+ </form>
+ <div class="info">Your answers are kept on this device while you work and are submitted to the research records when you finish.</div>`;
+ document.getElementById('f').onsubmit=e=>{
+  e.preventDefault();
+  const p={name:document.getElementById('name').value.trim(),district:document.getElementById('district').value.trim(),mobile:document.getElementById('mobile').value.trim()};
+  const er=document.getElementById('err');
+  if(!p.name){er.textContent='Please enter your name.';return}
+  if(p.mobile&&!/^\+?[\d\s-]{10,15}$/.test(p.mobile)){er.textContent='Please check the mobile number.';return}
+  S.p=p;if(!S.t0)S.t0=Date.now();S.v='q';render();
+ };
+ const r=document.getElementById('reset');if(r)r.onclick=()=>{S=fresh();render()};
+}
+// Scoring exactly as in the SA-SLS document:
+// Total score = sum of item scores (R items reversed); Mean Domain = Total / no. of items (2 decimals, as 30/11 = 2.72);
+// Transformed = (Mean − Min) / (Max − Min) × 100 = (Mean − 1) × 25, rounded to a whole number.
+const mean2=(raw,n)=>Math.floor(raw*100/n+1e-9)/100;
+const calc=(raw,n)=>{const m=mean2(raw,n),d=Math.round((m-1)*100)/100,t=Math.round(d*25);return {raw,n,m,d,t,cat:catOf(t)}};
+function scores(){
+ const by=SECS.map(s=>{const its=ITEMS.filter(it=>it.s===s);const raw=its.reduce((t,it)=>t+pt(it,S.a[it.id]),0);return {s,its,...calc(raw,its.length)}});
+ const raw=by.reduce((t,b)=>t+b.raw,0);
+ return {by,tot:calc(raw,N)};
+}
+const f2=x=>x.toFixed(2);
+const steps=c=>`<div class="calc">
+ <div class="eq"><span class="frac"><span>Mean Domain − Minimum Possible Score</span><span>Maximum Possible Score − Minimum Possible Score</span></span><span>× 100</span></div>
+ <div class="eq">= <span class="frac"><span>${f2(c.m)} − 1</span><span>5 − 1</span></span><span>× 100</span></div>
+ <div class="eq">= (${f2(c.m)} − 1) × 25</div>
+ <div class="eq">= ${f2(c.d)} × 25</div>
+ <div class="eq res">= <b>${c.t}</b> &nbsp;→&nbsp; ${esc(c.cat[2])}</div></div>`;
+function report(){
+ pbar.style.width='100%';prog.textContent='Complete';
+ const {by,tot}=scores();
+ const best=[...by].sort((a,b)=>b.t-a.t),hi=best[0],lo=best[best.length-1];
+ const domainCalc=(b,si)=>`<section class="dom"><h3>Domain score: ${esc(b.s.n)}</h3>
+ <div class="two"><div class="scroll"><table class="resp"><thead><tr><th class="n">S. No</th><th>Statement</th><th>Response</th><th class="n">Score</th></tr></thead><tbody>
+ ${b.its.map((it,i)=>`<tr><td class="n">${i+1}</td><td>${esc(it.q)}${it.r?' <b>(R)</b>':''}</td><td>${esc(LK.find(l=>l[0]===S.a[it.id])?.[1]||'')}</td><td class="n"><b>${pt(it,S.a[it.id])}</b></td></tr>`).join('')}
+ <tr class="sum"><td></td><td>Total Score</td><td></td><td class="n">${b.raw}</td></tr>
+ <tr class="sum"><td></td><td>Mean Domain</td><td></td><td class="n">${b.raw}/${b.n} = ${f2(b.m)}</td></tr></tbody></table></div>
+ ${steps(b)}</div></section>`;
+ app.className='card rep';
+ app.innerHTML=`<div class="sv" id="sv" role="status"></div><h1>Sustainability Literacy Scale report</h1>
+ <dl class="meta"><div><dt>Name</dt><dd>${esc(S.p.name)}</dd></div><div><dt>Date administered</dt><dd>${fmtDate(S.t1)}</dd></div>
+ <div><dt>District</dt><dd>${esc(S.p.district)||'—'}</dd></div><div><dt>Time taken</dt><dd>${fmtDur(S.t1-S.t0)}</dd></div>
+ <div><dt>Mobile no.</dt><dd>${esc(S.p.mobile)||'—'}</dd></div></dl>
+ <div class="total"><div class="big">${tot.t}<small> / 100</small></div><div><div class="small">Overall sustainability literacy</div><div class="cat">${esc(tot.cat[2])}</div></div></div>
+ <div class="band" aria-hidden="true">${CATS.map((c,i)=>`<div class="${c===tot.cat?'on':''}" style="flex:${c[1]-c[0]+1};background:color-mix(in srgb,var(--teal) ${10+i*14}%,var(--card))">${c[0]}–${c[1]}</div>`).join('')}</div>
+ <div class="mark"><i style="left:${tot.t}%"></i></div>
+ <p>Strongest domain: <b>${esc(hi.s.n)}</b> (${hi.t}). Domain with most room to grow: <b>${esc(lo.s.n)}</b> (${lo.t}).</p>
+ <h2>Results</h2>
+ <div class="scroll"><table><thead><tr><th>Domain</th><th class="n">Raw Score</th><th class="n">Mean</th><th class="n">Transformed (0–100)</th><th>Category</th></tr></thead>
+ <tbody>${by.map(b=>`<tr><td>${esc(b.s.n)}</td><td class="n">${b.raw}</td><td class="n">${f2(b.m)}</td><td class="n">${b.t}</td><td>${esc(b.cat[2])}</td></tr>`).join('')}
+ <tr class="sum"><td>Total</td><td class="n">${tot.raw}</td><td class="n">${f2(tot.m)}</td><td class="n">${tot.t}</td><td>${esc(tot.cat[2])}</td></tr></tbody></table></div>
+ <div class="rows">${by.map(b=>`<div class="row"><span>${esc(b.s.n)}</span><div class="track"><i style="width:${b.t}%"></i></div><b>${b.t}</b></div>`).join('')}</div>
+ <h2>Categories</h2>
+ <div class="scroll"><table class="cats"><tbody>${[...CATS].reverse().map(c=>`<tr class="${c===tot.cat?'on':''}"><td class="n">${c[0]} – ${c[1]}</td><td>${esc(c[2])}</td></tr>`).join('')}</tbody></table></div>
+ <h2>Calculations</h2>
+ <p>Responses are scored Strongly Agree = 5, Agree = 4, Neutral = 3, Disagree = 2, Strongly Disagree = 1. Statements marked (R) are reverse-scored: Strongly Agree = 1 … Strongly Disagree = 5. For each domain the item scores are added (Total Score), divided by the number of items (Mean Domain), and transformed to a 0–100 score.</p>
+ ${by.map(domainCalc).join('')}
+ <section class="dom"><h3>Total: all ${N} statements</h3><div class="two"><div><table><tbody>
+ ${by.map(b=>`<tr><td>${esc(b.s.n)}</td><td class="n">${b.raw}</td></tr>`).join('')}
+ <tr class="sum"><td>Total Score</td><td class="n">${tot.raw}</td></tr><tr class="sum"><td>Mean</td><td class="n">${tot.raw}/${N} = ${f2(tot.m)}</td></tr></tbody></table></div>${steps(tot)}</div></section>
+ <div class="acts"><button class="btn" id="pr">Print or save as PDF</button><button class="btn ghost" id="csv">Download CSV</button><button class="btn ghost" id="cp">Copy results</button><button class="btn ghost" id="ed">Edit answers</button><button class="btn ghost" id="nw">New respondent</button></div>
+ <div class="toast" id="toast" role="status"></div>`;
+ showSaved();
+ const toast=m=>{document.getElementById('toast').textContent=m};
+ if(window.self!==window.top)document.getElementById('csv').hidden=true;
+ document.getElementById('pr').onclick=()=>{try{window.print()}catch(e){toast('Printing is blocked here. Open the page in a browser tab to print.')}};
+ document.getElementById('csv').onclick=()=>{
+  try{const blob=new Blob(['﻿'+csv()],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SLS_'+(S.p.name||'response').replace(/\W+/g,'_')+'.csv';document.body.appendChild(a);a.click();a.remove();toast('CSV downloaded.')}catch(e){toast('Download is blocked here. Use Copy results instead.')}
+ };
+ document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(csv());toast('Results copied as CSV. Paste into Excel or Google Sheets.')}catch(e){toast('Copy was blocked by the browser.')}};
+ document.getElementById('ed').onclick=()=>{app.className='card';S.v='q';S.i=0;render()};
+ document.getElementById('nw').onclick=()=>{app.className='card';S=fresh();render();window.scrollTo(0,0)};
+ window.scrollTo(0,0);
+}
+function csv(){
+ const {by,tot}=scores();
+ const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const r=[['Field','Statement / domain','Response','Score'],['Name','',S.p.name,''],['District','',S.p.district,''],['Mobile','',S.p.mobile,''],['Date','',fmtDate(S.t1),''],['Time taken','',fmtDur(S.t1-S.t0),'']];
+ ITEMS.forEach(it=>r.push([it.no,it.q+(it.r?' (R)':''),LK.find(l=>l[0]===S.a[it.id])?.[1],pt(it,S.a[it.id])]));
+ r.push([],['Domain','Raw score','Mean','Transformed (0-100)','Category']);
+ by.forEach(b=>r.push([b.s.n,b.raw,f2(b.m),b.t,b.cat[2]]));
+ r.push(['Total',tot.raw,f2(tot.m),tot.t,tot.cat[2]]);
+ return r.map(x=>x.map(c).join(',')).join('\r\n');
+}
+document.addEventListener('keydown',e=>{
+ if(S.v!=='q'||e.target.tagName==='INPUT')return;
+ const q=flow()[S.i],n=+e.key;
+ if(n>=1){const b=app.querySelectorAll('.opt')[n-1];if(b)pick(q,b.dataset.v)}
+});
+function start(d){
+ S=d&&d.v?d:null;
+ if(!S){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
+ if(!S||!S.a||!S.p)S=fresh();
+ if(!S.rid)S.rid=newId();
+ if(S.v==='q'&&S.i>=flow().length)S.i=0;
+ render();
+}
+function showSaved(msg,bad){
+ const el=document.getElementById('sv');if(!el)return;
+ el.className='sv'+(bad?' bad':'');
+ if(S.saved){el.textContent='Your responses have been submitted. Thank you.';return}
+ el.textContent=msg||'Submitting your responses…';
+ if(bad){const b=document.createElement('button');b.className='btn';b.textContent='Try again';b.onclick=submit;el.appendChild(b)}
+}
+// When the page is hosted outside Apps Script (e.g. GitHub Pages), put the Apps Script web app /exec URL here.
+const API_URL='';
+function submit(){
+ if(S.saved)return showSaved();
+ const gs=window.google&&google.script&&google.script.run;
+ if(!gs&&!API_URL){const el=document.getElementById('sv');if(el)el.hidden=true;return}
+ showSaved();
+ const payload={rid:S.rid,p:S.p,a:S.a,t0:S.t0,t1:S.t1};
+ const ok=()=>{S.saved=true;save();showSaved()},bad=m=>showSaved('Could not submit: '+m+'.',true);
+ if(gs){
+  gs.withSuccessHandler(ok).withFailureHandler(err=>bad(err&&err.message||'network error')).submitResponse(payload);
+ }else{
+  fetch(API_URL,{method:'POST',body:JSON.stringify(payload)})
+   .then(r=>r.json()).then(j=>j&&j.ok?ok():bad(j&&j.error||'server error'))
+   .catch(()=>bad('network error'));
+ }
+}
+start({});
+if(S.v==='report'&&!S.saved)submit();
+}
+</script>
+</body>
+</html>
