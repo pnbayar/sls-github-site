@@ -193,7 +193,7 @@ function scores(){
 function report(){
  pbar.style.width='100%';prog.textContent='Complete';
  const {by,tot}=scores();
- const respRows=ITEMS.map(it=>`<tr><td class="n">${it.no}</td><td>${esc(it.q)}</td>${LK.map(l=>`<td class="c${S.a[it.id]===l[0]?' hit':''}">${S.a[it.id]===l[0]?'✓':''}</td>`).join('')}</tr>`).join('');
+ const respRows=SECS.map(s=>`<tr class="grp"><td colspan="7">${esc(s.n)}</td></tr>`+ITEMS.filter(it=>it.s===s).map(it=>`<tr><td class="n">${it.no}</td><td>${esc(it.q)}</td>${LK.map(l=>`<td class="c${S.a[it.id]===l[0]?' hit':''}">${S.a[it.id]===l[0]?'✓':''}</td>`).join('')}</tr>`).join('')).join('');
  app.className='card rep';
  app.innerHTML=`<div class="sv" id="sv" role="status"></div><h1>${TITLE}</h1><div class="sub">Report</div>
  <dl class="meta"><div><dt>Name</dt><dd>${esc(S.p.name)}</dd></div><div><dt>Date</dt><dd>${fmtDate(S.t1)}</dd></div>
@@ -203,9 +203,9 @@ function report(){
  <div class="band" aria-hidden="true">${CATS.map((c,i)=>`<div class="${c===tot.cat?'on':''}" style="flex:1;background:color-mix(in srgb,var(--teal) ${10+i*14}%,var(--card))">${c[0]}–${c[1]}</div>`).join('')}</div>
  <div class="mark"><i style="left:${tot.t}%"></i></div>
  <h2>Results</h2>
- <div class="scroll"><table><thead><tr><th>Domain</th><th class="n">Score (0–100)</th></tr></thead>
- <tbody>${by.map(b=>`<tr><td>${esc(b.s.n)}</td><td class="n">${b.t}</td></tr>`).join('')}
- <tr class="sum"><td>Overall</td><td class="n">${tot.t}</td></tr></tbody></table></div>
+ <div class="scroll"><table><thead><tr><th>Domain</th><th class="n">Raw Score</th><th class="n">Transformed Score (0–100)</th></tr></thead>
+ <tbody>${by.map(b=>`<tr><td>${esc(b.s.n)}</td><td class="n">${b.raw}</td><td class="n">${b.t}</td></tr>`).join('')}
+ <tr class="sum"><td>Total</td><td class="n">${tot.raw}</td><td class="n">${tot.t}</td></tr></tbody></table></div>
  <div class="rows">${by.map(b=>`<div class="row"><span>${esc(b.s.n)}</span><div class="track"><i style="width:${b.t}%"></i></div><b>${b.t}</b></div>`).join('')}</div>
  <h2>Categories</h2>
  <div class="scroll"><table class="cats"><tbody>${[...CATS].reverse().map(c=>`<tr class="${c===tot.cat?'on':''}"><td class="n">${c[0]} – ${c[1]}</td><td>${esc(c[2])}</td></tr>`).join('')}</tbody></table></div>
@@ -231,9 +231,9 @@ function csv(){
  const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
  const r=[['Field','Statement','Response'],['Name','',S.p.name],['District','',S.p.district],['Mobile','',S.p.mobile],['Date','',fmtDate(S.t1)],['Time taken','',fmtDur(S.t1-S.t0)]];
  ITEMS.forEach(it=>r.push([it.no,it.q,LK.find(l=>l[0]===S.a[it.id])?.[1]]));
- r.push([],['Domain','Score (0-100)']);
- by.forEach(b=>r.push([b.s.n,b.t]));
- r.push(['Overall',tot.t,tot.cat[2]]);
+ r.push([],['Domain','Raw Score','Transformed Score (0-100)']);
+ by.forEach(b=>r.push([b.s.n,b.raw,b.t]));
+ r.push(['Total',tot.raw,tot.t,tot.cat[2]]);
  return r.map(x=>x.map(c).join(',')).join('\r\n');
 }
 document.addEventListener('keydown',e=>{
