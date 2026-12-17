@@ -1,7 +1,7 @@
-# Sustainability Literacy Scale (SA-SLS)
+# Sustainable Literacy Task (SLTASK)
 
-A 41-statement online survey with a scored report (domain raw scores, Mean Domain,
-transformed 0–100 scores and literacy categories), hosted on GitHub Pages.
+A 41-statement online survey with a scored report (domain scores out of 100
+and an overall category), hosted on GitHub Pages.
 
 ## Saving responses to Google Sheets
 

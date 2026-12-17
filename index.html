@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sustainability Literacy Scale</title>
-<meta name="description" content="Sustainability Literacy Scale (SA-SLS): a 41-statement online survey with a scored report.">
+<title>Sustainable Literacy Task (SLTASK)</title>
+<meta name="description" content="Sustainable Literacy Task (SLTASK): a 41-statement online survey with a scored report.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -29,6 +29,7 @@ p{margin:0 0 14px}
 .lead{font-size:clamp(17px,1.5vw,21px);line-height:1.75}
 .rule{border:0;border-top:2px dashed var(--line);margin:28px 0}
 .sec{font:500 15px Outfit,sans-serif;color:var(--teal);margin:0 0 36px}
+.qt{font:700 17px Outfit,sans-serif;color:var(--teal);padding-bottom:12px;margin-bottom:18px;border-bottom:2px dashed var(--line)}
 .qn{font:600 15px Outfit,sans-serif;color:var(--mute);margin:0 0 6px}
 .q{font:500 clamp(20px,1.8vw,25px)/1.4 Outfit,sans-serif;color:var(--qtext);margin:0 0 28px;display:flex;gap:12px}.q span{color:var(--teal);font-weight:700}
 .opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
@@ -72,6 +73,7 @@ tr.grp td{background:var(--tealbg);font-weight:700;color:var(--ink)}
 .row b{text-align:right;font-variant-numeric:tabular-nums}
 .resp td.c{text-align:center;width:3.2em;font-weight:600;color:var(--mute)}
 .resp td.c.hit{background:var(--teal);color:var(--on)}
+.resp th.c{text-align:center}
 .cats tr.on td{background:var(--tealbg);font-weight:700}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .sv{border-radius:10px;padding:12px 16px;margin:0 0 20px;font-size:15px;background:var(--tealbg)}.sv.bad{background:color-mix(in srgb,var(--warn) 14%,var(--card))}.sv button{margin-left:10px;min-height:36px;padding:4px 14px;font-size:14px}
@@ -86,16 +88,16 @@ tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
 .eq.res{font-size:17px}.eq.res b{font-size:24px;color:var(--teal)}
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
 .toast{min-height:22px;font-size:14px;color:var(--teal);margin-top:8px}
-@media(max-width:760px){.opts{grid-template-columns:minmax(0,1fr);gap:10px}.opt{min-height:56px}}
+@media(max-width:760px){.card{padding:20px 18px}.q{margin-bottom:18px}.nav{margin-top:20px}main{padding-top:12px}.opts{grid-template-columns:minmax(0,1fr);gap:10px}.opt{min-height:56px}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.8em;font-size:13px}.total{grid-template-columns:1fr}.band div{font-size:10px}.nav .btn{flex:1}}
 @media print{header,.bar,.acts,.toast,.sv{display:none}.dom{break-inside:avoid}body{background:#fff;color:#000}main{max-width:none;padding:0}.card{border:0;padding:0}tr{break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
 <body>
-<header><b>SA-SLS · Sustainability Literacy Scale</b><span id="prog"></span></header>
+<header><b>Sustainable Literacy Task (SLTASK)</b><span id="prog"></span></header>
 <div class="bar"><i id="pbar"></i></div>
-<main><div class="card" id="app"><h1>Sustainability Literacy Scale</h1><p>Loading…</p></div></main>
+<main><div class="card" id="app"><h1>Sustainable Literacy Task (SLTASK)</h1><p>Loading…</p></div></main>
 <script>
 {
 const SECS=[
@@ -105,15 +107,15 @@ const SECS=[
  {k:'SE',n:'Sustainability Engagement & Action',items:['I conserve energy consistently.','I minimize waste daily.','I stay informed about sustainability news.','I motivate others to adopt sustainable behaviors.','I volunteer in sustainability initiatives.','I opt for eco-friendly products.','Civic participation is unnecessary.|R','Engagement does not produce meaningful change.|R']}
 ];
 const LK=[['SA','Strongly agree',5],['A','Agree',4],['N','Neutral',3],['D','Disagree',2],['SD','Strongly disagree',1]];
-const CATS=[[0,24,'Low Sustainable Literacy'],[25,49,'Average Sustainable Literacy'],[50,74,'High Sustainable Literacy'],[75,100,'Very High Sustainable Literacy']];
+const CATS=[[0,25,'Low Sustainable Literacy'],[25,50,'Average Sustainable Literacy'],[50,75,'High Sustainable Literacy'],[75,100,'Very High Sustainable Literacy']];
 let qno=0;
 const ITEMS=SECS.flatMap(s=>s.items.map((t,i)=>{const [q,r]=t.split('|');return {id:s.k+(i+1),q,r:r==='R',s,no:++qno}}));
 const QS=ITEMS.map(it=>({...it,lk:1}));
 const N=QS.length;
 const KEY='sls-draft-v1';
-const TOP=`<h1>SA-SLS</h1><div class="sub">Sustainability Literacy Scale · Assessment 1 of 1</div>
-<p class="lead">SA-SLS offers a psychometrically sound advance in operationalizing sustainability literacy as a multidimensional construct, providing higher education institutions with a tool to assess and benchmark sustainability literacy for curriculum design and SDG-aligned policy, with future work needed to validate it across multiple institutions and cultural contexts to establish broader generalizability.</p>
-<p class="lead">Please read each statement and choose the response that best describes you. There are no right or wrong answers; your first response is often the most appropriate.</p><hr class="rule">`;
+const TITLE='Sustainable Literacy Task (SLTASK)';
+const TOP=`<h1>${TITLE}</h1>
+<p class="lead">SA-SLS offers a psychometrically sound advance in operationalizing sustainability literacy as a multidimensional construct, providing higher education institutions with a tool to assess and benchmark sustainability literacy for curriculum design and SDG-aligned policy, with future work needed to validate it across multiple institutions and cultural contexts to establish broader generalizability.</p><hr class="rule">`;
 const app=document.getElementById('app'),prog=document.getElementById('prog'),pbar=document.getElementById('pbar');
 let S;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -124,8 +126,7 @@ const fresh=()=>({v:'intro',i:0,a:{},p:{name:'',district:'',mobile:''},t0:0,t1:0
 const fmtDate=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const fmtDur=ms=>{const s=Math.round(ms/1000),m=Math.floor(s/60);return m?m+'m '+(s%60)+'s':s+'s'};
 const pt=(it,code)=>{const v=LK.find(l=>l[0]===code)?.[2];return v?(it.r?6-v:v):0};
-const tf=mean=>Math.round((mean-1)/4*100);
-const catOf=x=>CATS.find(c=>x>=c[0]&&x<=c[1])||CATS[0];
+const catOf=x=>x>=75?CATS[3]:x>=50?CATS[2]:x>=25?CATS[1]:CATS[0];
 function render(){
  save();
  if(S.v==='intro')return intro();
@@ -136,9 +137,8 @@ function render(){
  prog.textContent=`Statement ${S.i+1} of ${N}`;
  const body=`<div class="opts" role="radiogroup">${LK.map((l,k)=>`<button type="button" class="opt${S.a[q.id]===l[0]?' sel':''}" data-v="${l[0]}" role="radio" aria-checked="${S.a[q.id]===l[0]}"><kbd>${k+1}</kbd>${l[1]}</button>`).join('')}</div>`;
  const last=S.i===N-1;
- app.innerHTML=TOP+`<div class="qn">Question ${S.i+1} of ${N}</div><div class="sec">Section ${SECS.indexOf(q.s)+1} of ${SECS.length}: ${esc(q.s.n)}</div><p class="q"><span>${q.no}.</span>${esc(q.q)}</p>${body}
- <div class="nav"><button class="btn ghost" id="back" type="button">Back</button><button class="btn" id="next" type="button" ${S.a[q.id]===undefined?'disabled':''}>${last?'Finish and see report':'Next'}</button></div>
- ${S.i===0?'<p class="small" style="margin-top:18px">Rate how far you agree with each statement. You can also press keys 1–5 on a keyboard.</p>':''}`;
+ app.innerHTML=`<div class="qt">${TITLE}</div><div class="qn">Question ${S.i+1} of ${N}</div><p class="q"><span>${q.no}.</span>${esc(q.q)}</p>${body}
+ <div class="nav"><button class="btn ghost" id="back" type="button">Back</button><button class="btn" id="next" type="button" ${S.a[q.id]===undefined?'disabled':''}>${last?'Finish and see report':'Next'}</button></div>`;
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(q,b.dataset.v));
  document.getElementById('back').onclick=()=>{if(S.i>0){S.i--}else{S.v='intro'}render()};
  document.getElementById('next').onclick=next;
@@ -161,18 +161,16 @@ function next(){
  S.i++;render();window.scrollTo(0,0);
 }
 function intro(){
- pbar.style.width='0';prog.textContent=N+' statements · about 8 minutes';
+ pbar.style.width='0';prog.textContent='';
  const resume=Object.keys(S.a).length>0;
- app.innerHTML=TOP+`<p>This questionnaire has ${N} statements in four sections: ${SECS.map(s=>esc(s.n)).join(', ').replace(/, ([^,]*)$/,' and $1')}. Rate each statement from <b>Strongly agree</b> to <b>Strongly disagree</b>.</p>
- <p>A scored report is shown at the end.</p>
+ app.innerHTML=TOP+`
  <form id="f" novalidate>
   <label for="name">Name</label><input id="name" autocomplete="name" value="${esc(S.p.name)}" required>
   <label for="district">District</label><input id="district" value="${esc(S.p.district)}">
   <label for="mobile">Mobile no.</label><input id="mobile" type="tel" inputmode="tel" autocomplete="tel" value="${esc(S.p.mobile)}" placeholder="10-digit number">
   <div class="err" id="err"></div>
   <div class="nav">${resume?'<button class="btn ghost" type="button" id="reset">Start over</button>':''}<button class="btn" type="submit">${resume?'Continue where you left off':'Begin'}</button></div>
- </form>
- <div class="info">Your answers are kept on this device while you work and are submitted to the research records when you finish.</div>`;
+ </form>`;
  document.getElementById('f').onsubmit=e=>{
   e.preventDefault();
   const p={name:document.getElementById('name').value.trim(),district:document.getElementById('district').value.trim(),mobile:document.getElementById('mobile').value.trim()};
@@ -183,55 +181,37 @@ function intro(){
  };
  const r=document.getElementById('reset');if(r)r.onclick=()=>{S=fresh();render()};
 }
-// Scoring exactly as in the SA-SLS document:
-// Total score = sum of item scores (R items reversed); Mean Domain = Total / no. of items (2 decimals, as 30/11 = 2.72);
-// Transformed = (Mean − Min) / (Max − Min) × 100 = (Mean − 1) × 25, rounded to a whole number.
+// Scoring (as in the scale document; not shown to respondents):
+// item scores summed per domain (R items reversed); mean to 2 decimals; transformed = (mean − 1) × 25, rounded.
 const mean2=(raw,n)=>Math.floor(raw*100/n+1e-9)/100;
-const calc=(raw,n)=>{const m=mean2(raw,n),d=Math.round((m-1)*100)/100,t=Math.round(d*25);return {raw,n,m,d,t,cat:catOf(t)}};
+const calc=(raw,n)=>{const m=mean2(raw,n),t=Math.round(Math.round((m-1)*100)/100*25);return {raw,n,t,cat:catOf(t)}};
 function scores(){
- const by=SECS.map(s=>{const its=ITEMS.filter(it=>it.s===s);const raw=its.reduce((t,it)=>t+pt(it,S.a[it.id]),0);return {s,its,...calc(raw,its.length)}});
+ const by=SECS.map(s=>{const its=ITEMS.filter(it=>it.s===s);const raw=its.reduce((t,it)=>t+pt(it,S.a[it.id]),0);return {s,...calc(raw,its.length)}});
  const raw=by.reduce((t,b)=>t+b.raw,0);
  return {by,tot:calc(raw,N)};
 }
-const f2=x=>x.toFixed(2);
-const steps=c=>`<div class="calc">
- <div class="eq"><span class="frac"><span>Mean Domain − Minimum Possible Score</span><span>Maximum Possible Score − Minimum Possible Score</span></span><span>× 100</span></div>
- <div class="eq">= <span class="frac"><span>${f2(c.m)} − 1</span><span>5 − 1</span></span><span>× 100</span></div>
- <div class="eq">= (${f2(c.m)} − 1) × 25</div>
- <div class="eq">= ${f2(c.d)} × 25</div>
- <div class="eq res">= <b>${c.t}</b> &nbsp;→&nbsp; ${esc(c.cat[2])}</div></div>`;
 function report(){
  pbar.style.width='100%';prog.textContent='Complete';
  const {by,tot}=scores();
- const best=[...by].sort((a,b)=>b.t-a.t),hi=best[0],lo=best[best.length-1];
- const domainCalc=(b,si)=>`<section class="dom"><h3>Domain score: ${esc(b.s.n)}</h3>
- <div class="two"><div class="scroll"><table class="resp"><thead><tr><th class="n">S. No</th><th>Statement</th><th>Response</th><th class="n">Score</th></tr></thead><tbody>
- ${b.its.map((it,i)=>`<tr><td class="n">${i+1}</td><td>${esc(it.q)}${it.r?' <b>(R)</b>':''}</td><td>${esc(LK.find(l=>l[0]===S.a[it.id])?.[1]||'')}</td><td class="n"><b>${pt(it,S.a[it.id])}</b></td></tr>`).join('')}
- <tr class="sum"><td></td><td>Total Score</td><td></td><td class="n">${b.raw}</td></tr>
- <tr class="sum"><td></td><td>Mean Domain</td><td></td><td class="n">${b.raw}/${b.n} = ${f2(b.m)}</td></tr></tbody></table></div>
- ${steps(b)}</div></section>`;
+ const respRows=ITEMS.map(it=>`<tr><td class="n">${it.no}</td><td>${esc(it.q)}</td>${LK.map(l=>`<td class="c${S.a[it.id]===l[0]?' hit':''}">${S.a[it.id]===l[0]?'✓':''}</td>`).join('')}</tr>`).join('');
  app.className='card rep';
- app.innerHTML=`<div class="sv" id="sv" role="status"></div><h1>Sustainability Literacy Scale report</h1>
- <dl class="meta"><div><dt>Name</dt><dd>${esc(S.p.name)}</dd></div><div><dt>Date administered</dt><dd>${fmtDate(S.t1)}</dd></div>
+ app.innerHTML=`<div class="sv" id="sv" role="status"></div><h1>${TITLE}</h1><div class="sub">Report</div>
+ <dl class="meta"><div><dt>Name</dt><dd>${esc(S.p.name)}</dd></div><div><dt>Date</dt><dd>${fmtDate(S.t1)}</dd></div>
  <div><dt>District</dt><dd>${esc(S.p.district)||'—'}</dd></div><div><dt>Time taken</dt><dd>${fmtDur(S.t1-S.t0)}</dd></div>
  <div><dt>Mobile no.</dt><dd>${esc(S.p.mobile)||'—'}</dd></div></dl>
- <div class="total"><div class="big">${tot.t}<small> / 100</small></div><div><div class="small">Overall sustainability literacy</div><div class="cat">${esc(tot.cat[2])}</div></div></div>
- <div class="band" aria-hidden="true">${CATS.map((c,i)=>`<div class="${c===tot.cat?'on':''}" style="flex:${c[1]-c[0]+1};background:color-mix(in srgb,var(--teal) ${10+i*14}%,var(--card))">${c[0]}–${c[1]}</div>`).join('')}</div>
+ <div class="total"><div class="big">${tot.t}<small> / 100</small></div><div><div class="small">Overall score</div><div class="cat">${esc(tot.cat[2])}</div></div></div>
+ <div class="band" aria-hidden="true">${CATS.map((c,i)=>`<div class="${c===tot.cat?'on':''}" style="flex:1;background:color-mix(in srgb,var(--teal) ${10+i*14}%,var(--card))">${c[0]}–${c[1]}</div>`).join('')}</div>
  <div class="mark"><i style="left:${tot.t}%"></i></div>
- <p>Strongest domain: <b>${esc(hi.s.n)}</b> (${hi.t}). Domain with most room to grow: <b>${esc(lo.s.n)}</b> (${lo.t}).</p>
  <h2>Results</h2>
- <div class="scroll"><table><thead><tr><th>Domain</th><th class="n">Raw Score</th><th class="n">Mean</th><th class="n">Transformed (0–100)</th><th>Category</th></tr></thead>
- <tbody>${by.map(b=>`<tr><td>${esc(b.s.n)}</td><td class="n">${b.raw}</td><td class="n">${f2(b.m)}</td><td class="n">${b.t}</td><td>${esc(b.cat[2])}</td></tr>`).join('')}
- <tr class="sum"><td>Total</td><td class="n">${tot.raw}</td><td class="n">${f2(tot.m)}</td><td class="n">${tot.t}</td><td>${esc(tot.cat[2])}</td></tr></tbody></table></div>
+ <div class="scroll"><table><thead><tr><th>Domain</th><th class="n">Score (0–100)</th></tr></thead>
+ <tbody>${by.map(b=>`<tr><td>${esc(b.s.n)}</td><td class="n">${b.t}</td></tr>`).join('')}
+ <tr class="sum"><td>Overall</td><td class="n">${tot.t}</td></tr></tbody></table></div>
  <div class="rows">${by.map(b=>`<div class="row"><span>${esc(b.s.n)}</span><div class="track"><i style="width:${b.t}%"></i></div><b>${b.t}</b></div>`).join('')}</div>
  <h2>Categories</h2>
  <div class="scroll"><table class="cats"><tbody>${[...CATS].reverse().map(c=>`<tr class="${c===tot.cat?'on':''}"><td class="n">${c[0]} – ${c[1]}</td><td>${esc(c[2])}</td></tr>`).join('')}</tbody></table></div>
- <h2>Calculations</h2>
- <p>Responses are scored Strongly Agree = 5, Agree = 4, Neutral = 3, Disagree = 2, Strongly Disagree = 1. Statements marked (R) are reverse-scored: Strongly Agree = 1 … Strongly Disagree = 5. For each domain the item scores are added (Total Score), divided by the number of items (Mean Domain), and transformed to a 0–100 score.</p>
- ${by.map(domainCalc).join('')}
- <section class="dom"><h3>Total: all ${N} statements</h3><div class="two"><div><table><tbody>
- ${by.map(b=>`<tr><td>${esc(b.s.n)}</td><td class="n">${b.raw}</td></tr>`).join('')}
- <tr class="sum"><td>Total Score</td><td class="n">${tot.raw}</td></tr><tr class="sum"><td>Mean</td><td class="n">${tot.raw}/${N} = ${f2(tot.m)}</td></tr></tbody></table></div>${steps(tot)}</div></section>
+ <h2>Your responses</h2>
+ <div class="scroll"><table class="resp"><thead><tr><th class="n">No.</th><th>Statement</th>${LK.map(l=>`<th class="c" title="${l[1]}">${l[0]}</th>`).join('')}</tr></thead><tbody>${respRows}</tbody></table></div>
+ <p class="small">SA = Strongly agree, A = Agree, N = Neutral, D = Disagree, SD = Strongly disagree.</p>
  <div class="acts"><button class="btn" id="pr">Print or save as PDF</button><button class="btn ghost" id="csv">Download CSV</button><button class="btn ghost" id="cp">Copy results</button><button class="btn ghost" id="ed">Edit answers</button><button class="btn ghost" id="nw">New respondent</button></div>
  <div class="toast" id="toast" role="status"></div>`;
  showSaved();
@@ -239,7 +219,7 @@ function report(){
  if(window.self!==window.top)document.getElementById('csv').hidden=true;
  document.getElementById('pr').onclick=()=>{try{window.print()}catch(e){toast('Printing is blocked here. Open the page in a browser tab to print.')}};
  document.getElementById('csv').onclick=()=>{
-  try{const blob=new Blob(['﻿'+csv()],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SLS_'+(S.p.name||'response').replace(/\W+/g,'_')+'.csv';document.body.appendChild(a);a.click();a.remove();toast('CSV downloaded.')}catch(e){toast('Download is blocked here. Use Copy results instead.')}
+  try{const blob=new Blob(['﻿'+csv()],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SLTASK_'+(S.p.name||'response').replace(/\W+/g,'_')+'.csv';document.body.appendChild(a);a.click();a.remove();toast('CSV downloaded.')}catch(e){toast('Download is blocked here. Use Copy results instead.')}
  };
  document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(csv());toast('Results copied as CSV. Paste into Excel or Google Sheets.')}catch(e){toast('Copy was blocked by the browser.')}};
  document.getElementById('ed').onclick=()=>{app.className='card';S.v='q';S.i=0;render()};
@@ -249,11 +229,11 @@ function report(){
 function csv(){
  const {by,tot}=scores();
  const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const r=[['Field','Statement / domain','Response','Score'],['Name','',S.p.name,''],['District','',S.p.district,''],['Mobile','',S.p.mobile,''],['Date','',fmtDate(S.t1),''],['Time taken','',fmtDur(S.t1-S.t0),'']];
- ITEMS.forEach(it=>r.push([it.no,it.q+(it.r?' (R)':''),LK.find(l=>l[0]===S.a[it.id])?.[1],pt(it,S.a[it.id])]));
- r.push([],['Domain','Raw score','Mean','Transformed (0-100)','Category']);
- by.forEach(b=>r.push([b.s.n,b.raw,f2(b.m),b.t,b.cat[2]]));
- r.push(['Total',tot.raw,f2(tot.m),tot.t,tot.cat[2]]);
+ const r=[['Field','Statement','Response'],['Name','',S.p.name],['District','',S.p.district],['Mobile','',S.p.mobile],['Date','',fmtDate(S.t1)],['Time taken','',fmtDur(S.t1-S.t0)]];
+ ITEMS.forEach(it=>r.push([it.no,it.q,LK.find(l=>l[0]===S.a[it.id])?.[1]]));
+ r.push([],['Domain','Score (0-100)']);
+ by.forEach(b=>r.push([b.s.n,b.t]));
+ r.push(['Overall',tot.t,tot.cat[2]]);
  return r.map(x=>x.map(c).join(',')).join('\r\n');
 }
 document.addEventListener('keydown',e=>{
