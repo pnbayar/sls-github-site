@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sustainable Literacy Task (SLTask)</title>
-<meta name="description" content="Sustainable Literacy Task (SLTask): a 41-statement online survey with a scored report.">
+<title>Sustainability Literacy Task (SLTask) — (SA-SLS 41)</title>
+<meta name="description" content="Sustainability Literacy Task (SLTask): a 41-statement online survey with a scored report.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -22,14 +22,15 @@ body{background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-
 header,.bar{display:none}
 main{max-width:1500px;margin:0 auto;padding:clamp(16px,5vw,60px) clamp(12px,10vw,200px) 64px}
 .card{background:var(--card);border-radius:6px;border-top:8px solid var(--teal);box-shadow:0 18px 40px rgba(0,0,0,.25);padding:clamp(24px,5vw,56px) clamp(20px,6vw,104px)}
-h1{font:700 clamp(30px,3.4vw,42px)/1.1 Outfit,sans-serif;letter-spacing:-.01em;color:var(--teal);margin:0 0 4px;text-wrap:balance}
+h1{font:700 clamp(17px,2.1vw,32px)/1.2 Outfit,sans-serif;letter-spacing:-.01em;color:var(--teal);margin:0 0 4px;white-space:nowrap}
+@media(max-width:560px){h1{white-space:normal;font-size:19px}}
 h2{font-size:22px;line-height:1.2;margin:32px 0 12px}
 p{margin:0 0 14px}
 .sub{font:500 17px Outfit,sans-serif;color:var(--mute);margin-bottom:24px}
 .lead{font-size:clamp(17px,1.5vw,21px);line-height:1.75}
 .rule{border:0;border-top:2px dashed var(--line);margin:28px 0}
 .sec{font:500 15px Outfit,sans-serif;color:var(--teal);margin:0 0 36px}
-.qt{font:700 17px Outfit,sans-serif;color:var(--teal);padding-bottom:12px;margin-bottom:18px;border-bottom:2px dashed var(--line)}
+.qt{font:700 clamp(13px,1.6vw,17px) Outfit,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--teal);padding-bottom:12px;margin-bottom:18px;border-bottom:2px dashed var(--line)}
 .qn{font:600 15px Outfit,sans-serif;color:var(--mute);margin:0 0 6px}
 .q{font:500 clamp(20px,1.8vw,25px)/1.4 Outfit,sans-serif;color:var(--qtext);margin:0 0 28px;display:flex;gap:12px}.q span{color:var(--teal);font-weight:700}
 .opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
@@ -50,7 +51,7 @@ input:focus{border-color:var(--teal);outline:none}
 .small{font-size:14px;color:var(--mute)}
 .info{background:var(--tealbg);border-radius:10px;padding:14px 16px;font-size:15px;margin:18px 0}
 /* report */
-.rep h1{font-size:clamp(24px,4vw,32px)}
+
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:4px 24px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:12px 0;margin:12px 0 24px;font-size:15px}
 .meta div{display:flex;gap:10px}.meta dt{color:var(--mute);min-width:7.5em}.meta dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .total{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:end}
@@ -95,9 +96,9 @@ tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
 </style>
 </head>
 <body>
-<header><b>Sustainable Literacy Task (SLTask)</b><span id="prog"></span></header>
+<header><b>Sustainability Literacy Task (SLTask) — (SA-SLS 41)</b><span id="prog"></span></header>
 <div class="bar"><i id="pbar"></i></div>
-<main><div class="card" id="app"><h1>Sustainable Literacy Task (SLTask)</h1><p>Loading…</p></div></main>
+<main><div class="card" id="app"><h1>Sustainability Literacy Task (SLTask) — (SA-SLS 41)</h1><p>Loading…</p></div></main>
 <script>
 {
 const SECS=[
@@ -113,7 +114,7 @@ const ITEMS=SECS.flatMap(s=>s.items.map((t,i)=>{const [q,r]=t.split('|');return 
 const QS=ITEMS.map(it=>({...it,lk:1}));
 const N=QS.length;
 const KEY='sls-draft-v1';
-const TITLE='Sustainable Literacy Task (SLTask)';
+const TITLE='Sustainability Literacy Task (SLTask) — (SA-SLS 41)';
 const TOP=`<h1>${TITLE}</h1>
 <p class="lead">SA-SLS offers a psychometrically sound advance in operationalizing sustainability literacy as a multidimensional construct, providing higher education institutions with a tool to assess and benchmark sustainability literacy for curriculum design and SDG-aligned policy, with future work needed to validate it across multiple institutions and cultural contexts to establish broader generalizability.</p><hr class="rule">`;
 const app=document.getElementById('app'),prog=document.getElementById('prog'),pbar=document.getElementById('pbar');
