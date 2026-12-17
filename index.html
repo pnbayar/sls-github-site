@@ -122,7 +122,8 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const flow=()=>QS;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const fresh=()=>({v:'intro',i:0,a:{},p:{name:'',district:'',mobile:''},t0:0,t1:0,rid:newId(),saved:false});
+const fresh=()=>({v:'intro',i:0,a:{},p:{name:'',district:'',mobile:''},t0:0,t1:0,el:0,last:0,rid:newId(),saved:false});
+const tick=()=>{const now=Date.now();if(S.v==='q'&&S.last)S.el=(S.el||0)+Math.min(now-S.last,300000);S.last=now};
 const fmtDate=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const fmtDur=ms=>{const s=Math.round(ms/1000),m=Math.floor(s/60);return m?m+'m '+(s%60)+'s':s+'s'};
 const pt=(it,code)=>{const v=LK.find(l=>l[0]===code)?.[2];return v?(it.r?6-v:v):0};
@@ -140,7 +141,7 @@ function render(){
  app.innerHTML=`<div class="qt">${TITLE}</div><div class="qn">Question ${S.i+1} of ${N}</div><p class="q"><span>${q.no}.</span>${esc(q.q)}</p>${body}
  <div class="nav"><button class="btn ghost" id="back" type="button">Back</button><button class="btn" id="next" type="button" ${S.a[q.id]===undefined?'disabled':''}>${last?'Finish and see report':'Next'}</button></div>`;
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(q,b.dataset.v));
- document.getElementById('back').onclick=()=>{if(S.i>0){S.i--}else{S.v='intro'}render()};
+ document.getElementById('back').onclick=()=>{tick();if(S.i>0){S.i--}else{S.v='intro'}render()};
  document.getElementById('next').onclick=next;
 }
 let tmr;
@@ -148,7 +149,7 @@ function pick(q,v){
  S.a[q.id]=v;
  app.querySelectorAll('.opt').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('sel',on);b.setAttribute('aria-checked',on)});
  document.getElementById('next').disabled=false;save();
- clearTimeout(tmr);tmr=setTimeout(next,260);
+ tick();
 }
 function next(){
  clearTimeout(tmr);
@@ -156,7 +157,7 @@ function next(){
  if(S.i>=N-1){
   const miss=QS.findIndex(x=>S.a[x.id]===undefined);
   if(miss>=0){S.i=miss;return render()}
-  S.t1=Date.now();S.v='report';S.saved=false;render();return submit();
+  tick();S.t1=Date.now();S.v='report';S.saved=false;render();return submit();
  }
  S.i++;render();window.scrollTo(0,0);
 }
@@ -177,7 +178,7 @@ function intro(){
   const er=document.getElementById('err');
   if(!p.name){er.textContent='Please enter your name.';return}
   if(p.mobile&&!/^\+?[\d\s-]{10,15}$/.test(p.mobile)){er.textContent='Please check the mobile number.';return}
-  S.p=p;if(!S.t0)S.t0=Date.now();S.v='q';render();
+  S.p=p;if(!S.t0)S.t0=Date.now();S.last=Date.now();S.v='q';render();
  };
  const r=document.getElementById('reset');if(r)r.onclick=()=>{S=fresh();render()};
 }
@@ -193,11 +194,12 @@ function scores(){
 function report(){
  pbar.style.width='100%';prog.textContent='Complete';
  const {by,tot}=scores();
- const respRows=SECS.map(s=>`<tr class="grp"><td colspan="7">${esc(s.n)}</td></tr>`+ITEMS.filter(it=>it.s===s).map(it=>`<tr><td class="n">${it.no}</td><td>${esc(it.q)}</td>${LK.map(l=>`<td class="c${S.a[it.id]===l[0]?' hit':''}">${S.a[it.id]===l[0]?'✓':''}</td>`).join('')}</tr>`).join('')).join('');
+ const RC=[...LK].reverse();
+ const respRows=SECS.map(s=>`<tr class="grp"><td colspan="7">${esc(s.n)}</td></tr>`+ITEMS.filter(it=>it.s===s).map(it=>`<tr><td class="n">${it.no}</td><td>${esc(it.q)}</td>${RC.map(l=>`<td class="c${S.a[it.id]===l[0]?' hit':''}">${it.r?6-l[2]:l[2]}</td>`).join('')}</tr>`).join('')).join('');
  app.className='card rep';
  app.innerHTML=`<div class="sv" id="sv" role="status"></div><h1>${TITLE}</h1><div class="sub">Report</div>
  <dl class="meta"><div><dt>Name</dt><dd>${esc(S.p.name)}</dd></div><div><dt>Date</dt><dd>${fmtDate(S.t1)}</dd></div>
- <div><dt>District</dt><dd>${esc(S.p.district)||'—'}</dd></div><div><dt>Time taken</dt><dd>${fmtDur(S.t1-S.t0)}</dd></div>
+ <div><dt>District</dt><dd>${esc(S.p.district)||'—'}</dd></div><div><dt>Time taken</dt><dd>${fmtDur(S.el||0)}</dd></div>
  <div><dt>Mobile no.</dt><dd>${esc(S.p.mobile)||'—'}</dd></div></dl>
  <div class="total"><div class="big">${tot.t}<small> / 100</small></div><div><div class="small">Overall score</div><div class="cat">${esc(tot.cat[2])}</div></div></div>
  <div class="band" aria-hidden="true">${CATS.map((c,i)=>`<div class="${c===tot.cat?'on':''}" style="flex:1;background:color-mix(in srgb,var(--teal) ${10+i*14}%,var(--card))">${c[0]}–${c[1]}</div>`).join('')}</div>
@@ -210,8 +212,8 @@ function report(){
  <h2>Categories</h2>
  <div class="scroll"><table class="cats"><tbody>${[...CATS].reverse().map(c=>`<tr class="${c===tot.cat?'on':''}"><td class="n">${c[0]} – ${c[1]}</td><td>${esc(c[2])}</td></tr>`).join('')}</tbody></table></div>
  <h2>Your responses</h2>
- <div class="scroll"><table class="resp"><thead><tr><th class="n">No.</th><th>Statement</th>${LK.map(l=>`<th class="c" title="${l[1]}">${l[0]}</th>`).join('')}</tr></thead><tbody>${respRows}</tbody></table></div>
- <p class="small">SA = Strongly agree, A = Agree, N = Neutral, D = Disagree, SD = Strongly disagree.</p>
+ <div class="scroll"><table class="resp"><thead><tr><th class="n">No.</th><th>Statement</th>${RC.map(l=>`<th class="c" title="${l[1]}">${l[0]}</th>`).join('')}</tr></thead><tbody>${respRows}</tbody></table></div>
+ <p class="small">SD = Strongly disagree, D = Disagree, N = Neutral, A = Agree, SA = Strongly agree. The highlighted cell is the response given.</p>
  <div class="acts"><button class="btn" id="pr">Print or save as PDF</button><button class="btn ghost" id="csv">Download CSV</button><button class="btn ghost" id="cp">Copy results</button><button class="btn ghost" id="ed">Edit answers</button><button class="btn ghost" id="nw">New respondent</button></div>
  <div class="toast" id="toast" role="status"></div>`;
  showSaved();
@@ -229,7 +231,7 @@ function report(){
 function csv(){
  const {by,tot}=scores();
  const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const r=[['Field','Statement','Response'],['Name','',S.p.name],['District','',S.p.district],['Mobile','',S.p.mobile],['Date','',fmtDate(S.t1)],['Time taken','',fmtDur(S.t1-S.t0)]];
+ const r=[['Field','Statement','Response'],['Name','',S.p.name],['District','',S.p.district],['Mobile','',S.p.mobile],['Date','',fmtDate(S.t1)],['Time taken','',fmtDur(S.el||0)]];
  ITEMS.forEach(it=>r.push([it.no,it.q,LK.find(l=>l[0]===S.a[it.id])?.[1]]));
  r.push([],['Domain','Raw Score','Transformed Score (0-100)']);
  by.forEach(b=>r.push([b.s.n,b.raw,b.t]));
@@ -247,8 +249,11 @@ function start(d){
  if(!S||!S.a||!S.p)S=fresh();
  if(!S.rid)S.rid=newId();
  if(S.v==='q'&&S.i>=flow().length)S.i=0;
+ if(S.el===undefined)S.el=0;
+ S.last=Date.now();
  render();
 }
+document.addEventListener('visibilitychange',()=>{if(!S)return;if(document.hidden){tick();save()}else S.last=Date.now()});
 function showSaved(msg,bad){
  const el=document.getElementById('sv');if(!el)return;
  el.className='sv'+(bad?' bad':'');
@@ -263,7 +268,7 @@ function submit(){
  const gs=window.google&&google.script&&google.script.run;
  if(!gs&&!API_URL){const el=document.getElementById('sv');if(el)el.hidden=true;return}
  showSaved();
- const payload={rid:S.rid,p:S.p,a:S.a,t0:S.t0,t1:S.t1};
+ const payload={rid:S.rid,p:S.p,a:S.a,t0:S.t1-(S.el||0),t1:S.t1};
  const ok=()=>{S.saved=true;save();showSaved()},bad=m=>showSaved('Could not submit: '+m+'.',true);
  if(gs){
   gs.withSuccessHandler(ok).withFailureHandler(err=>bad(err&&err.message||'network error')).submitResponse(payload);
