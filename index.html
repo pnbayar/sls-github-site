@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sustainable Literacy Task (SLTASK)</title>
-<meta name="description" content="Sustainable Literacy Task (SLTASK): a 41-statement online survey with a scored report.">
+<title>Sustainable Literacy Task (SLTask)</title>
+<meta name="description" content="Sustainable Literacy Task (SLTask): a 41-statement online survey with a scored report.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -95,9 +95,9 @@ tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
 </style>
 </head>
 <body>
-<header><b>Sustainable Literacy Task (SLTASK)</b><span id="prog"></span></header>
+<header><b>Sustainable Literacy Task (SLTask)</b><span id="prog"></span></header>
 <div class="bar"><i id="pbar"></i></div>
-<main><div class="card" id="app"><h1>Sustainable Literacy Task (SLTASK)</h1><p>Loading…</p></div></main>
+<main><div class="card" id="app"><h1>Sustainable Literacy Task (SLTask)</h1><p>Loading…</p></div></main>
 <script>
 {
 const SECS=[
@@ -113,7 +113,7 @@ const ITEMS=SECS.flatMap(s=>s.items.map((t,i)=>{const [q,r]=t.split('|');return 
 const QS=ITEMS.map(it=>({...it,lk:1}));
 const N=QS.length;
 const KEY='sls-draft-v1';
-const TITLE='Sustainable Literacy Task (SLTASK)';
+const TITLE='Sustainable Literacy Task (SLTask)';
 const TOP=`<h1>${TITLE}</h1>
 <p class="lead">SA-SLS offers a psychometrically sound advance in operationalizing sustainability literacy as a multidimensional construct, providing higher education institutions with a tool to assess and benchmark sustainability literacy for curriculum design and SDG-aligned policy, with future work needed to validate it across multiple institutions and cultural contexts to establish broader generalizability.</p><hr class="rule">`;
 const app=document.getElementById('app'),prog=document.getElementById('prog'),pbar=document.getElementById('pbar');
@@ -221,7 +221,7 @@ function report(){
  if(window.self!==window.top)document.getElementById('csv').hidden=true;
  document.getElementById('pr').onclick=()=>{try{window.print()}catch(e){toast('Printing is blocked here. Open the page in a browser tab to print.')}};
  document.getElementById('csv').onclick=()=>{
-  try{const blob=new Blob(['﻿'+csv()],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SLTASK_'+(S.p.name||'response').replace(/\W+/g,'_')+'.csv';document.body.appendChild(a);a.click();a.remove();toast('CSV downloaded.')}catch(e){toast('Download is blocked here. Use Copy results instead.')}
+  try{const blob=new Blob(['﻿'+csv()],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SLTask_'+(S.p.name||'response').replace(/\W+/g,'_')+'.csv';document.body.appendChild(a);a.click();a.remove();toast('CSV downloaded.')}catch(e){toast('Download is blocked here. Use Copy results instead.')}
  };
  document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(csv());toast('Results copied as CSV. Paste into Excel or Google Sheets.')}catch(e){toast('Copy was blocked by the browser.')}};
  document.getElementById('ed').onclick=()=>{app.className='card';S.v='q';S.i=0;render()};

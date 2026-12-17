@@ -1,4 +1,4 @@
-# Sustainable Literacy Task (SLTASK)
+# Sustainable Literacy Task (SLTask)
 
 A 41-statement online survey with a scored report (domain scores out of 100
 and an overall category), hosted on GitHub Pages.
