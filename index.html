@@ -257,7 +257,7 @@ function showSaved(msg,bad){
  if(bad){const b=document.createElement('button');b.className='btn';b.textContent='Try again';b.onclick=submit;el.appendChild(b)}
 }
 // When the page is hosted outside Apps Script (e.g. GitHub Pages), put the Apps Script web app /exec URL here.
-const API_URL='';
+const API_URL='https://script.google.com/macros/s/AKfycbxc6M1mer3d16Ib-ix6a2s4TPNygSQLdPbjGNF6lPWJl3bbQXLskv0XqMX45uqnpJAyBg/exec';
 function submit(){
  if(S.saved)return showSaved();
  const gs=window.google&&google.script&&google.script.run;
